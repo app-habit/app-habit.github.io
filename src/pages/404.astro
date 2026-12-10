@@ -1,0 +1,25 @@
+---
+import '../styles/fonts.css';
+import '../styles/global.css';
+import { dict } from '../i18n';
+import { pageUrl, url } from '../lib/url';
+---
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>404 – Habit</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+  </head>
+  <body>
+    <main class="nf">
+      <img src={url('/favicon.svg')} alt="" width="120" height="120" />
+      <h1>404</h1>
+      <p>{dict.vi.notFound.body}<br /><span lang="en">{dict.en.notFound.body}</span></p>
+      <a class="btn" href={pageUrl('vi')}>{dict.vi.notFound.home}</a>
+      <a class="btn alt" href={pageUrl('en')} lang="en">{dict.en.notFound.home}</a>
+    </main>
+  </body>
+</html>

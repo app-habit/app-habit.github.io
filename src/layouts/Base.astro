@@ -1,0 +1,44 @@
+---
+import '../styles/fonts.css';
+import '../styles/global.css';
+import latin800 from '../assets/fonts/be-vietnam-pro-latin-800-normal.woff2?url';
+import { dict, type Lang } from '../i18n';
+import { pageUrl, url } from '../lib/url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+interface Props { lang: Lang; page: '/' | '/privacy/' | '/terms/'; title: string; description: string }
+const { lang, page, title, description } = Astro.props;
+const abs = (path: string) => (Astro.site ? new URL(path, Astro.site).href : null);
+const canonical = abs(pageUrl(lang, page));
+const vi = abs(pageUrl('vi', page));
+const en = abs(pageUrl('en', page));
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#F5F3EE" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={lang === 'vi' ? 'vi_VN' : 'en_US'} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    {vi && <link rel="alternate" hreflang="vi" href={vi} />}
+    {en && <link rel="alternate" hreflang="en" href={en} />}
+    {vi && <link rel="alternate" hreflang="x-default" href={vi} />}
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="preload" href={latin800} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a class="skip" href="#main">{dict[lang].a11y.skip}</a>
+    <Header lang={lang} page={page} />
+    <main id="main"><slot /></main>
+    <Footer lang={lang} />
+    <script src="../lib/client.ts"></script>
+  </body>
+</html>

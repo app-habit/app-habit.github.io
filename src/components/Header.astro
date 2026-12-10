@@ -1,0 +1,29 @@
+---
+import { dict, type Lang } from '../i18n';
+import { pageUrl } from '../lib/url';
+import Brand from './Brand.astro';
+interface Props { lang: Lang; page: string }
+const { lang, page } = Astro.props;
+const t = dict[lang];
+const home = page === '/';
+const other: Lang = lang === 'vi' ? 'en' : 'vi';
+---
+<header class="top">
+  <div class="wrap top-in">
+    <Brand href={pageUrl(lang)} />
+    <nav class="nav" id="nav" aria-label={t.a11y.nav}>
+      {home ? (
+        <>
+          <a href="#features">{t.nav.features}</a>
+          <a href="#alarm">{t.nav.alarm}</a>
+          <a href="#privacy">{t.nav.privacy}</a>
+          <a href="#faq">{t.nav.faq}</a>
+        </>
+      ) : <a href={pageUrl(lang)}>← {t.nav.home}</a>}
+    </nav>
+    <div class="top-end">
+      <a class="lang" href={pageUrl(other, page)} hreflang={other} lang={other} aria-label={other === 'en' ? 'English' : 'Tiếng Việt'}>{other.toUpperCase()}</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label={t.a11y.menu}><i></i><i></i></button>
+    </div>
+  </div>
+</header>

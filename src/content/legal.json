@@ -1,0 +1,141 @@
+{
+  "updated": "2026-12-06",
+  "vi": {
+    "updatedLabel": "Cập nhật lần cuối: %1$s · Áp dụng cho app Habit trên Android",
+    "privacy": {
+      "title": "Chính sách quyền riêng tư",
+      "summaryLabel": "Tóm tắt:",
+      "summary": "Habit không cần tài khoản và không thu thập dữ liệu khi bạn dùng app. Thói quen, lịch nhắc và ghi chú nằm trên điện thoại này. Chỉ có dữ liệu feedback được gửi đi.",
+      "sections": [
+        {
+          "title": "1. Dữ liệu lưu trên máy",
+          "body": "Tên, icon, màu, lịch nhắc của thói quen; các lần đánh dấu và ghi chú; ảnh nền màn nhắc nếu bạn chọn. Tất cả nằm trong bộ nhớ riêng của Habit."
+        },
+        {
+          "title": "2. Khi bạn gửi feedback",
+          "body": "Habit chỉ gửi điểm bạn chấm (1–5 sao), lời nhắn nếu bạn viết, và phiên bản app. Feedback chỉ dùng để đọc và cải thiện app."
+        },
+        {
+          "title": "3. Những gì Habit không làm",
+          "body": "Không theo dõi hành vi, không dùng công cụ thống kê, không đọc danh bạ, vị trí hay thư viện ảnh."
+        },
+        {
+          "title": "4. Quyền app sử dụng",
+          "body": "Thông báo, báo thức đúng giờ, hiện toàn màn hình và chạy sau khi khởi động máy: Để nhắc bạn đúng giờ. Ảnh nền được chọn qua trình chọn ảnh của Android; Habit chỉ thấy ảnh bạn chọn. Kết nối Internet dùng để gửi feedback và tải cấu hình app. Việc tải cấu hình kèm một mã cài đặt ngẫu nhiên của Firebase, không chứa thói quen hay thông tin cá nhân của bạn."
+        },
+        {
+          "title": "5. Lưu giữ và xoá",
+          "body": "Dữ liệu trên máy còn đó cho tới khi bạn xoá thói quen (Giới thiệu › Xoá dữ liệu), hoặc gỡ app."
+        },
+        {
+          "title": "6. Trẻ em",
+          "body": "Habit không dành cho trẻ em dưới 13 tuổi và không cố ý thu thập dữ liệu của trẻ em."
+        },
+        {
+          "title": "7. Thay đổi và liên hệ",
+          "body": "Khi chính sách thay đổi, ngày cập nhật ở đầu trang sẽ đổi theo. Mọi câu hỏi về quyền riêng tư, gửi qua Giới thiệu › Gửi feedback."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Điều khoản sử dụng",
+      "summaryLabel": null,
+      "summary": "Khi dùng Habit, bạn đồng ý với các điều khoản dưới đây.",
+      "sections": [
+        {
+          "title": "1. Sử dụng app",
+          "body": "Habit là công cụ cá nhân giúp nhắc và theo dõi thói quen."
+        },
+        {
+          "title": "2. Lời nhắc có thể trễ",
+          "body": "Lời nhắc phụ thuộc vào quyền, chế độ tiết kiệm pin và hệ điều hành của máy, nên có thể đến trễ hoặc không đến. Không nên dùng Habit cho việc quan trọng như uống thuốc theo chỉ định hay việc liên quan đến an toàn."
+        },
+        {
+          "title": "3. Không phải lời khuyên y tế",
+          "body": "Nội dung và gợi ý trong app chỉ để tham khảo, không thay cho tư vấn của chuyên gia y tế."
+        },
+        {
+          "title": "4. Dữ liệu của bạn",
+          "body": "Dữ liệu thuộc về bạn và nằm trên máy bạn. Habit không chịu trách nhiệm khi dữ liệu mất do gỡ app, đổi máy, xoá dữ liệu hoặc lỗi thiết bị."
+        },
+        {
+          "title": "5. Giới hạn trách nhiệm",
+          "body": "Habit được cung cấp “nguyên trạng”, không kèm bảo đảm nào. Habit không chịu trách nhiệm cho thiệt hại phát sinh từ việc dùng hoặc không dùng được app."
+        },
+        {
+          "title": "6. Thay đổi điều khoản",
+          "body": "Điều khoản có thể được cập nhật. Tiếp tục dùng Habit sau khi cập nhật nghĩa là bạn đồng ý với bản mới."
+        }
+      ]
+    }
+  },
+  "en": {
+    "updatedLabel": "Last updated: %1$s · For the Habit app on Android",
+    "privacy": {
+      "title": "Privacy policy",
+      "summaryLabel": "In short:",
+      "summary": "Habit needs no account and collects no data while you use it. Your habits, reminders and notes stay on this phone. Only feedback data is sent.",
+      "sections": [
+        {
+          "title": "1. Data kept on your phone",
+          "body": "Each habit’s name, icon, color and reminder schedule; your check-ins and notes; the reminder background photo if you pick one. All of it stays in Habit’s private storage."
+        },
+        {
+          "title": "2. When you send feedback",
+          "body": "Habit only sends the rating you give (1–5 stars), your message if you write one, and the app version. Feedback is only read and used to improve the app."
+        },
+        {
+          "title": "3. What Habit doesn’t do",
+          "body": "No behavior tracking, no analytics tools, no access to your contacts, location or photo library."
+        },
+        {
+          "title": "4. Permissions the app uses",
+          "body": "Notifications, on-time alarms, full-screen display and running after the phone restarts: to remind you on time. Background photos are picked through Android’s photo picker; Habit only sees the photo you choose. The Internet connection is used to send feedback and to download the app’s settings. Downloading settings includes a random Firebase installation ID — never your habits or personal information."
+        },
+        {
+          "title": "5. Keeping and deleting",
+          "body": "Data on your phone stays until you delete habits (About › Delete data) or uninstall the app."
+        },
+        {
+          "title": "6. Children",
+          "body": "Habit isn’t meant for children under 13 and doesn’t knowingly collect children’s data."
+        },
+        {
+          "title": "7. Changes and contact",
+          "body": "When this policy changes, the date at the top changes too. For any privacy question, use About › Send feedback."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of use",
+      "summaryLabel": null,
+      "summary": "By using Habit, you agree to the terms below.",
+      "sections": [
+        {
+          "title": "1. Using the app",
+          "body": "Habit is a personal tool that reminds you of and tracks your habits."
+        },
+        {
+          "title": "2. Reminders may be late",
+          "body": "Reminders depend on permissions, battery saving and your phone’s system, so they may arrive late or not at all. Don’t rely on Habit for important things such as prescribed medication or anything safety-related."
+        },
+        {
+          "title": "3. Not medical advice",
+          "body": "Content and suggestions in the app are for reference only and don’t replace advice from a health professional."
+        },
+        {
+          "title": "4. Your data",
+          "body": "Your data belongs to you and stays on your phone. Habit isn’t responsible for data lost by uninstalling the app, changing phones, deleting data or device failures."
+        },
+        {
+          "title": "5. Limitation of liability",
+          "body": "Habit is provided “as is”, without any warranty. Habit isn’t liable for damage arising from using, or being unable to use, the app."
+        },
+        {
+          "title": "6. Changes to these terms",
+          "body": "These terms may be updated. Continuing to use Habit after an update means you accept the new version."
+        }
+      ]
+    }
+  }
+}

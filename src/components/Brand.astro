@@ -1,0 +1,5 @@
+---
+import Icon from './Icon.astro';
+interface Props { href: string }
+---
+<a class="brand" href={Astro.props.href}><span class="brand-mark"><span><Icon name="check" size={13} color="#18181B" width={4} /></span></span><span class="brand-name">Habit</span></a>

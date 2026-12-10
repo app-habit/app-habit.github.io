@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import legal from '../content/legal.json';
+import { CONTACT_EMAIL } from '../config';
+import { dict, type Lang } from '../i18n';
+interface Props { lang: Lang; doc: 'privacy' | 'terms' }
+const { lang, doc } = Astro.props;
+const t = dict[lang];
+const d = legal[lang][doc];
+const [y, m, day] = legal.updated.split('-').map(Number);
+const date = new Date(Date.UTC(y!, m! - 1, day!)).toLocaleDateString(lang === 'vi' ? 'vi-VN' : 'en-US', { timeZone: 'UTC', ...(lang === 'en' && { dateStyle: 'long' }) });
+const meta = legal[lang].updatedLabel.replace('%1$s', date);
+---
+<Base lang={lang} page={`/${doc}/`} title={`${d.title} – Habit`} description={d.summary}>
+  <div class="read-progress" aria-hidden="true"></div>
+  <div class="wrap doc">
+    <aside class="toc"><nav aria-label={t.legal.toc}>
+      <b>{t.legal.toc}</b>
+      <ol>{d.sections.map((s, i) => <li><a href={`#s${i + 1}`}>{s.title}</a></li>)}</ol>
+    </nav></aside>
+    <article>
+      <header class="doc-head">
+        <span class={`doc-icon ${doc}`}><Icon name={doc === 'privacy' ? 'shield' : 'book'} size={28} /></span>
+        <h1>{d.title}</h1>
+        <p class="meta">{meta}</p>
+      </header>
+      <div class={`summary ${doc}`}>{d.summaryLabel && <strong>{d.summaryLabel}</strong>} {d.summary}</div>
+      <div class="sections">{d.sections.map((s, i) => <section id={`s${i + 1}`}><h2>{s.title}</h2><p>{s.body}</p></section>)}</div>
+      <aside class="contact">
+        <Icon name="mail" size={26} />
+        <div><b>{t.legal.contactTitle}</b><p>{t.legal.contactBody}</p><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></div>
+      </aside>
+    </article>
+  </div>
+</Base>

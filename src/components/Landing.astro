@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import { PLAY_URL } from '../config';
+import legal from '../content/legal.json';
+import { dict, type Lang } from '../i18n';
+import { pageUrl } from '../lib/url';
+import type { IconName } from '../lib/icons';
+import HeroPhone from '../islands/HeroPhone';
+import RemindDemo from '../islands/RemindDemo';
+import CheckDemo from '../islands/CheckDemo';
+import AlarmDemo from '../islands/AlarmDemo';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = dict[lang];
+const policy = legal[lang].privacy;
+
+const marqueeIcons: IconName[] = ['water', 'meditate', 'run', 'book', 'sun', 'moon', 'pencil', 'music', 'leaf', 'heart'];
+// The app's 12 habit colors (first 10 used), with the icon color that stays readable on each.
+const marqueeColors = ['#3BA7F5', '#9B5DE5', '#FF6B4A', '#17A589', '#FFB020', '#5B5FEF', '#C9A27A', '#F15BB5', '#9BD13B', '#E5484D'];
+
+// 26 weeks × 7 days, getting steadier towards today. Fixed formula, so every build gives the same picture.
+const WEEKS = 26;
+const heat = Array.from({ length: WEEKS * 7 }, (_, i) => {
+  const week = Math.floor(i / 7);
+  if (i >= WEEKS * 7 - 21) return 3;
+  const score = ((i * 7919 + 13) % 101) / 101 + week / WEEKS;
+  return score > 1.15 ? 3 : score > 0.75 ? 2 : score > 0.45 ? 1 : 0;
+});
+---
+<Base lang={lang} page="/" title={t.meta.title} description={t.meta.description}>
+  <section class="hero-out"><div class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <span class="pill">{t.hero.pill}</span>
+      <h1>{t.hero.title.map((w, i) => <><span class={`w${w.hl ? ' hl' : ''}`} style={`--i:${i}`}>{w.t}</span>{' '}</>)}</h1>
+      <p class="rise" style="--d:.35s">{t.hero.lead}</p>
+      <div class="cta rise" style="--d:.45s">
+        <a class="btn" href={PLAY_URL}><Icon name="download" size={22} width={2.2} />{t.hero.cta}</a>
+        <a class="btn-ghost" href="#features">{t.hero.ghost}</a>
+      </div>
+      <ul class="ticks rise" style="--d:.55s">{t.hero.ticks.map((x) => <li><Icon name="check" size={16} color="#C6F24E" width={3.5} />{x}</li>)}</ul>
+    </div>
+    <HeroPhone client:load t={t.phone} hint={t.hero.hint} />
+  </div></section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track">
+    {[0, 1].map(() => <div class="marquee-set">{t.marquee.map((name, i) => <span><i style={`background:${marqueeColors[i]}`}><Icon name={marqueeIcons[i]!} size={17} color="#fff" width={2.2} /></i>{name}</span>)}</div>)}
+  </div></div>
+
+  <section id="features" class="wrap features">
+    <h2 class="h2" data-reveal>{t.features.title}</h2>
+    <div class="bento">
+      <article class="card c-remind" data-reveal>
+        <RemindDemo client:visible t={t.remindDemo} />
+        <h3>{t.features.remind.title}</h3><p>{t.features.remind.body}</p>
+      </article>
+      <article class="card c-check" data-reveal>
+        <CheckDemo client:visible t={t.checkDemo} />
+        <h3>{t.features.check.title}</h3><p>{t.features.check.body}</p>
+      </article>
+      <article class="card c-track" data-reveal>
+        <div class="track-copy">
+          <h3>{t.features.track.title}</h3><p>{t.features.track.body}</p>
+          <dl class="stats">
+            <div class="lime"><dt>{t.features.track.current}</dt><dd>21 <small>{t.features.track.days}</small></dd></div>
+            <div><dt>{t.features.track.best}</dt><dd>34 <small>{t.features.track.days}</small></dd></div>
+            <div><dt>{t.features.track.week}</dt><dd>82<small>%</small></dd></div>
+          </dl>
+        </div>
+        <div class="heat-box" aria-hidden="true">
+          <div class="heat">{heat.map((v, i) => <i class={`l${v}`} style={`--w:${Math.floor(i / 7)};--r:${i % 7}`}></i>)}</div>
+          <div class="heat-key">{t.features.track.less}<i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i>{t.features.track.more}</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="alarm" class="wrap alarm">
+    <AlarmDemo client:visible t={t.alarm.demo} />
+    <div class="alarm-copy">
+      <span class="eyebrow" data-reveal>{t.alarm.eyebrow}</span>
+      <h2 class="h2" data-reveal>{t.alarm.title}</h2>
+      <p class="lead" data-reveal>{t.alarm.lead}</p>
+      <ul class="checks">{t.alarm.checks.map((x, i) => <li data-reveal style={`--i:${i}`}><span><Icon name="check" size={15} color="#18181B" width={3} /></span>{x}</li>)}</ul>
+    </div>
+  </section>
+
+  <section id="privacy" class="priv-out"><div class="priv">
+    <div class="priv-copy" data-reveal>
+      <svg class="shield" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path class="body" d="M12 3l7 3v6c0 4.500-3 7.500-7 9-4-1.500-7-4.500-7-9V6z" pathLength="1" /><path class="tick" d="M9 12l2 2 4-4" pathLength="1" />
+      </svg>
+      <h2 class="h2">{t.privacy.title}</h2>
+      <p class="lead">{policy.summary}</p>
+      <a class="more" href={pageUrl(lang, '/privacy/')}>{t.privacy.more} <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="grid2">{t.privacy.cards.map(([icon, title, body], i) => <li data-reveal style={`--i:${i}`}><Icon name={icon} size={24} color="#0F7A5C" /><b>{title}</b><span>{body}</span></li>)}</ul>
+  </div></section>
+
+  <section id="faq" class="faq">
+    <h2 class="h2" data-reveal>{t.faq.title}</h2>
+    <div class="faq-box" data-reveal>
+      {t.faq.items.map(([q, a], i) => <details open={i === 0}><summary>{q}<i aria-hidden="true"></i></summary><p>{a}</p></details>)}
+      <details><summary>{t.faq.dataQuestion}<i aria-hidden="true"></i></summary><p>{policy.sections[0]!.body} <a href={pageUrl(lang, '/privacy/')}>{policy.title}</a></p></details>
+    </div>
+  </section>
+
+  <section class="final-out"><div class="final" data-reveal>
+    <div class="tiles" aria-hidden="true"><i></i><i></i><i><Icon name="check" size={54} color="#18181B" width={3.6} /></i></div>
+    <h2 class="h2">{t.final.title}</h2>
+    <p>{t.final.body}</p>
+    <a class="btn" href={PLAY_URL}><Icon name="download" size={22} width={2.2} />{t.hero.cta}</a>
+  </div></section>
+</Base>
