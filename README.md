@@ -33,10 +33,8 @@ App sẽ có quảng cáo nên site không được hứa "miễn phí" hay "kh�
 
 ## Deploy GitHub Pages
 
-```sh
-SITE_URL=https://<username>.github.io BASE_PATH=/habit/ npm run build
-BASE_PATH=/habit/ npm run check:site
-```
+Site chạy ở `https://app-habit.github.io/`. Mỗi lần push lên `main`, `.github/workflows/deploy.yml` tự build và deploy.
 
-Đưa nội dung `dist/` lên Pages. URL chính sách cho Play Console: `https://<username>.github.io/habit/privacy/`. Nếu dùng domain riêng ở gốc, bỏ `BASE_PATH`.
-# app-habit.github.io
+Cài một lần: Settings › Pages › Build and deployment › Source = **GitHub Actions**. Không dùng "Deploy from a branch": khi đó GitHub chạy Jekyll trên mã nguồn Astro và build lỗi.
+
+URL chính sách cho Play Console: `https://app-habit.github.io/privacy/`.
